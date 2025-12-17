@@ -1,0 +1,34 @@
+﻿@model Zupio.Models.ProductModel
+
+@{
+    ViewData["Title"] = "Add To Cart";
+}
+
+<partial name="_Header" />
+
+<div class="container my-5" style="max-width: 500px;">
+
+    <h2 class="fw-bold mb-4 text-center" style="color: green;">
+        Add "@Model.Name" to Cart
+    </h2>
+
+    <form asp-action="AddToCart" method="post" novalidate>
+        <input type="hidden" name="productId" value="@Model.Id" />
+
+        <!-- Quantity -->
+        <div class="mb-3">
+            <label for="quantity" class="form-label fw-bold">Quantity</label>
+            <input type="number" name="quantity" class="form-control" min="1" value="1" required />
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="d-flex justify-content-between mt-4">
+            <button type="submit" class="btn btn-primary" style="background-color: green; border-color: green;">
+                Add
+            </button>
+            <a href="/Products" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<partial name="_Footer" />

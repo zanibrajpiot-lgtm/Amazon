@@ -1,0 +1,73 @@
+﻿@model List<CategoryModel>
+
+@{
+    ViewData["Title"] = "Categories";
+    var productsInCategory = ViewData["productsInCategory"] as Dictionary<int, int>;
+}
+
+<partial name="_Header" />
+
+<div class="container my-5">
+
+    <!-- PAGE TITLE -->
+    <div class="text-center mb-4">
+        <h2 class="fw-bold" style="color:green;">
+            Categories
+        </h2>
+        <p class="text-muted mb-0">
+            Browse available product categories
+        </p>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            @if (Model == null || !Model.Any())
+            {
+                <div class="alert alert-info text-center">
+                    No categories available yet.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive shadow-sm rounded">
+                    <table class="table table-hover align-middle mb-0">
+
+                        <thead class="text-white" style="background-color:green;">
+                            <tr>
+                                <th class="text-center">ID</th>
+                                <th>Category Name</th>
+                                <th class="text-center">Total Products</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var c in Model)
+                            {
+                                <tr>
+                                    <td class="text-center fw-semibold">
+                                        @c.Id
+                                    </td>
+                                    <td>
+                                        @c.Name
+                                    </td>
+                                    <td class="text-center">
+                                        @(productsInCategory != null && productsInCategory.ContainsKey(c.Id)
+                                                                        ? productsInCategory[c.Id]
+                                                                        : 0)
+                            </td>
+                        </tr>
+                                                }
+                        </tbody>
+
+                    </table>
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>
+
+<partial name="_Footer" />

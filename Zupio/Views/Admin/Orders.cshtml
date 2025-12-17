@@ -1,0 +1,65 @@
+﻿@model IEnumerable<Zupio.Models.OrderModel>
+
+<partial name="_Header" />
+
+<div class="container my-5">
+    <h2 class="fw-bold mb-4 text-center" style="color:#5A2D82;">
+        Manage Orders
+    </h2>
+
+    <div class="table-responsive shadow-sm rounded">
+        <table class="table table-bordered table-hover align-middle mb-0">
+            <thead style="background-color:#5A2D82; color:white;">
+                <tr>
+                    <th>Order ID</th>
+                    <th>User</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                    <th>Order Date</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var order in Model)
+                {
+                    <tr>
+                        <td>@order.Id</td>
+                        <td>@order.User?.FullName</td>
+                        <td>$@order.TotalAmount</td>
+                        <td>@order.Status</td>
+                        <td>@order.OrderDate.ToShortDateString()</td>
+                        <td class="text-center">
+                            <div class="d-flex justify-content-center gap-1 flex-wrap">
+
+                                <a asp-action="MarkAsPaid"
+                                   asp-route-id="@order.Id"
+                                   class="btn btn-success btn-sm"
+                                   onclick="return confirm('Mark this order as PAID?');">
+                                    Paid
+                                </a>
+
+                                <a asp-action="MarkAsUnpaid"
+                                   asp-route-id="@order.Id"
+                                   class="btn btn-warning btn-sm"
+                                   onclick="return confirm('Mark this order as UNPAID?');">
+                                    Unpaid
+                                </a>
+
+                                <a asp-action="DeleteOrder"
+                                   asp-route-id="@order.Id"
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Are you sure you want to DELETE this order? This action cannot be undone.');">
+                                    Delete
+                                </a>
+
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<partial name="_Footer" />

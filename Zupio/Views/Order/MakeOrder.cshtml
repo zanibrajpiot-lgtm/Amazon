@@ -1,0 +1,81 @@
+﻿@model Zupio.Models.OrderModel
+@{
+    ViewData["Title"] = "Review & Place Order";
+    var cartItems = ViewBag.CartItems as IEnumerable<Zupio.Models.CartItemsModel>;
+}
+
+<partial name="_Header" />
+
+<div class="container my-5">
+
+    <h2 class="fw-bold text-center mb-4" style="color:green;">
+        Review & Place Your Order
+    </h2>
+
+    @if (cartItems == null || !cartItems.Any())
+    {
+        <div class="alert alert-warning shadow-sm text-center">
+            Your cart is empty.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow mb-4">
+            <div class="card-header text-white" style="background:green;">
+                <h5 class="mb-0">Your Items</h5>
+            </div>
+
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover mb-0">
+                        <thead style="background-color:#5A2D82; color:white;">
+                            <tr>
+                                <th>Product</th>
+                                <th>Qty</th>
+                                <th>Price</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in cartItems)
+                            {
+                                <tr>
+                                    <td>@item.Product?.Name</td>
+                                    <td>@item.Quantity</td>
+                                    <td>$@item.Product.Price</td>
+                                    <td class="fw-bold text-success">$@(item.Quantity* item.Product.Price)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Amount Section -->
+        <div class="text-end mb-4">
+            <h4 class="fw-bold" style="color:#5A2D82;">
+                Total Amount:
+                <span class="text-success">$@Model.TotalAmount</span>
+            </h4>
+        </div>
+
+        <!-- Buttons -->
+        <form method="post" asp-action="MakeOrder">
+            @Html.AntiForgeryToken()
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-success btn-lg px-4">
+                    Confirm & Place Order
+                </button>
+
+                <a asp-controller="Cart" asp-action="Index"
+                   class="btn btn-secondary btn-lg px-4 ms-2">
+                    Back to Cart
+                </a>
+            </div>
+        </form>
+    }
+</div>
+
+<partial name="_Footer" />

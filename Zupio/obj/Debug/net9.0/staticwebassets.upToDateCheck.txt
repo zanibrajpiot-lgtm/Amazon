@@ -1,0 +1,133 @@
+wwwroot\css\site.css
+wwwroot\favicon.ico
+wwwroot\images\products\268e70a3-299c-4ef3-a855-936d8fdc2849.png
+wwwroot\images\products\2be2d32f-47bd-4b7b-9227-215c452af9fd.png
+wwwroot\images\products\706a37c5-e63a-49b7-932c-bc0db3c3bb09.png
+wwwroot\images\products\95172b98-196c-47f2-8873-01cfc9e01135.png
+wwwroot\images\products\a5322373-893b-446b-b259-8fe0c71ff1d6.png
+wwwroot\images\products\a6b2f1bf-f87b-42d6-a419-4c2a1b10f768.jpeg
+wwwroot\images\products\b245009a-945e-4111-b3a5-43da831b661a.png
+wwwroot\images\products\ed1f0636-6e0b-4160-ba18-9decb917bb4d.png
+wwwroot\js\site.js
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map
+wwwroot\lib\bootstrap\LICENSE
+wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.js
+wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.min.js
+wwwroot\lib\jquery-validation-unobtrusive\LICENSE.txt
+wwwroot\lib\jquery-validation\dist\additional-methods.js
+wwwroot\lib\jquery-validation\dist\additional-methods.min.js
+wwwroot\lib\jquery-validation\dist\jquery.validate.js
+wwwroot\lib\jquery-validation\dist\jquery.validate.min.js
+wwwroot\lib\jquery-validation\LICENSE.md
+wwwroot\lib\jquery\dist\jquery.js
+wwwroot\lib\jquery\dist\jquery.min.js
+wwwroot\lib\jquery\dist\jquery.min.map
+wwwroot\lib\jquery\dist\jquery.slim.js
+wwwroot\lib\jquery\dist\jquery.slim.min.js
+wwwroot\lib\jquery\dist\jquery.slim.min.map
+wwwroot\lib\jquery\LICENSE.txt
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\jquery\LICENSE.txt
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\css\site.css
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\favicon.ico
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\js\site.js
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css.map
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css.map
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css.map
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css.map
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css.map
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css.map
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css.map
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css.map
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css.map
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css.map
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css.map
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap.css
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap.css.map
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css.map
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css.map
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css.map
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js.map
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js.map
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js.map
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js.map
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\js\bootstrap.js
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\js\bootstrap.js.map
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\js\bootstrap.min.js
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.js
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.min.js
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\jquery-validation-unobtrusive\LICENSE.txt
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\jquery-validation\dist\additional-methods.js
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\jquery-validation\dist\additional-methods.min.js
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\jquery-validation\dist\jquery.validate.js
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\jquery-validation\dist\jquery.validate.min.js
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\jquery-validation\LICENSE.md
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\jquery\dist\jquery.js
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\jquery\dist\jquery.min.js
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\jquery\dist\jquery.min.map
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\jquery\dist\jquery.slim.js
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\jquery\dist\jquery.slim.min.js
+C:\Users\AL Rehman Computers\Desktop\Zupio\Zupio\wwwroot\lib\jquery\dist\jquery.slim.min.map

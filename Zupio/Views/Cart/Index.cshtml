@@ -1,0 +1,68 @@
+﻿@model Zupio.Models.CartModel
+
+@{
+    ViewData["Title"] = "My Cart";
+}
+
+<partial name="_Header" />
+
+<div class="container my-5">
+
+    <h2 class="fw-bold mb-4" style="color:purple;">
+        My Cart
+    </h2>
+
+    @if (Model == null || Model.CartItems == null || !Model.CartItems.Any())
+    {
+        <div class="alert alert-warning text-center">
+            Your cart is empty.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive shadow-sm rounded">
+            <table class="table table-striped table-bordered align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Product</th>
+                        <th class="text-center">Quantity</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.CartItems)
+                    {
+                        <tr>
+                            <td>@item.Product?.Name</td>
+                            <td class="text-center">@item.Quantity</td>
+                            <td class="text-center">
+                                <a href="/Cart/Remove/@item.Id"
+                                   class="btn btn-outline-danger btn-sm me-2"
+                                   onclick="return confirm('Are you sure you want to remove this item from your cart?');">
+                                    Remove
+                                </a>
+
+                                <a href="/Cart/Edit?id=@item.Id"
+                                   class="btn btn-outline-primary btn-sm">
+                                    Edit
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="mt-4 text-end">
+            <a href="/Cart/CheckOut/@Model.Id"
+               class="btn btn-primary btn-lg"
+               style="background-color:green; border-color:green;">
+                Checkout
+            </a>
+        </div>
+    }
+
+</div>
+
+<partial name="_Footer" />

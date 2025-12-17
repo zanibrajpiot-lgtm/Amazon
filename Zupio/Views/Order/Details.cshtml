@@ -1,0 +1,105 @@
+﻿@model Zupio.Models.OrderModel
+@{
+    ViewData["Title"] = "Order Details";
+    var items = ViewBag.OrderItems as List<Zupio.Models.OrderItemsModel>;
+}
+
+<partial name="_Header" />
+
+<div class="container my-5">
+
+    <h2 class="fw-bold mb-4 text-center" style="color:green;">
+        Order Details (#@Model.Id)
+    </h2>
+
+    <div class="card shadow mb-4" style="border-left: 5px solid green;">
+        <div class="card-body">
+
+            <div class="row mb-2">
+                <div class="col-md-6">
+                    <p class="mb-1">
+                        <strong style="color:green;">User:</strong>
+                        @Model.User?.FullName
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <p class="mb-1">
+                        <strong style="color:green;">Order Date:</strong>
+                        @Model.OrderDate.ToString("yyyy-MM-dd HH:mm")
+                    </p>
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-md-6">
+                    <p class="mb-1">
+                        <strong style="color:green;">Total Amount:</strong>
+                        <span class="text-success fw-bold">$@Model.TotalAmount</span>
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <p class="mb-1">
+                        <strong style="color:green;">Status:</strong>
+
+                        @if (Model.Status == Zupio.Models.OrderModel.StatusList.Pending)
+                        {
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        }
+                        else if (Model.Status == Zupio.Models.OrderModel.StatusList.Paid)
+                        {
+                            <span class="badge bg-success">Paid</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">@Model.Status</span>
+                        }
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <h3 class="fw-bold mb-3" style="color:green;">Order Items</h3>
+
+    @if (items == null || !items.Any())
+    {
+        <div class="alert alert-info shadow-sm">No items found for this order.</div>
+    }
+    else
+    {
+        <div class="table-responsive shadow-lg">
+            <table class="table table-bordered table-hover align-middle">
+                <thead style="background-color:green; color:white;">
+                    <tr>
+                        <th>Product</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in items)
+                    {
+                        <tr>
+                            <td>@item.Product?.Name</td>
+                            <td>@item.Quantity</td>
+                            <td>$@item.Price</td>
+                            <td class="fw-bold text-success">$@(item.Quantity* item.Price)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <div class="mt-4 text-center">
+        <a asp-action="Index" class="btn btn-secondary px-4">Back to Orders</a>
+    </div>
+
+</div>
+
+<partial name="_Footer" />

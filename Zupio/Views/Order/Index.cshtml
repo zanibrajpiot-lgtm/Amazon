@@ -1,0 +1,87 @@
+﻿@model IEnumerable<Zupio.Models.OrderModel>
+
+@{
+    ViewData["Title"] = "My Pending Orders";
+}
+
+<partial name="_Header" />
+
+<div class="container my-5">
+
+    <h2 class="fw-bold mb-4 text-center" style="color:green;">My Pending Orders</h2>
+   <a asp-action="MakeOrder" class="btn btn-info my-3">Order</a>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center fs-5 py-3 shadow-sm">
+            You currently have no pending orders.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive shadow-lg">
+            <table class="table table-bordered table-hover align-middle">
+                <thead style="background-color:green; color:white;">
+                    <tr>
+                        <th>ID</th>
+                        <th>Order Date</th>
+                        <th>Total (USD)</th>
+                        <th>Status</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var order in Model)
+                    {
+                        <tr>
+                            <td>@order.Id</td>
+
+                            <td>@order.OrderDate.ToString("yyyy-MM-dd HH:mm")</td>
+
+                            <td class="fw-bold text-success">
+                                $@order.TotalAmount
+                            </td>
+
+                            <td>
+                                @if (order.Status == Zupio.Models.OrderModel.StatusList.Pending)
+                                {
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                }
+                                else if (order.Status == Zupio.Models.OrderModel.StatusList.Paid)
+                                {
+                                    <span class="badge bg-success">Paid</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">@order.Status</span>
+                                }
+                            </td>
+
+                            <td class="text-center">
+
+                                <a class="btn btn-sm btn-primary me-1"
+                                   asp-controller="Order"
+                                   asp-action="Details"
+                                   asp-route-id="@order.Id">
+                                    View
+                                </a>
+
+                                <a class="btn btn-sm btn-danger"
+                                   asp-controller="Order"
+                                   asp-action="Delete"
+                                   asp-route-id="@order.Id"
+                                   onclick="return confirm('Are you sure you want to delete this order?');">
+                                    Delete
+                                </a>
+
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<partial name="_Footer" />

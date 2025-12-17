@@ -1,0 +1,83 @@
+﻿@model IEnumerable<Zupio.Models.CategoryModel>
+
+@{
+    var productsInCategory = ViewData["productsInCategory"] as Dictionary<int, int>;
+}
+
+<partial name="_Header" />
+
+<div class="container my-5">
+
+    <!-- PAGE TITLE -->
+    <div class="text-center mb-4">
+        <h2 class="fw-bold" style="color:green;">
+            Manage Categories
+        </h2>
+    </div>
+
+    <!-- ACTION BUTTON -->
+    <div class="d-flex justify-content-end mb-3">
+        <a asp-action="CreateCategory"
+           class="btn btn-primary"
+           style="background-color:green; border-color:green;">
+            + Add New Category
+        </a>
+    </div>
+
+    <!-- TABLE -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="table-responsive shadow-sm rounded">
+                <table class="table table-hover align-middle mb-0">
+
+                    <thead class="text-white" style="background-color:green;">
+                        <tr>
+                            <th class="text-center">ID</th>
+                            <th>Name</th>
+                            <th class="text-center">Total Products</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var c in Model)
+                        {
+                            <tr>
+                                <td class="text-center fw-semibold">
+                                    @c.Id
+                                </td>
+                                <td>
+                                    @c.Name
+                                </td>
+                                <td class="text-center">
+                                    @(productsInCategory != null && productsInCategory.ContainsKey(c.Id)
+                                                                    ? productsInCategory[c.Id]
+                                                                    : 0)
+                            </td>
+                            <td class="text-center">
+                                <a asp-action="EditCategory"
+                                   asp-route-id="@c.Id"
+                                   class="btn btn-outline-secondary btn-sm me-1">
+                                    Edit
+                                </a>
+                                <a asp-action="DeleteCategory"
+                                   asp-route-id="@c.Id"
+                                   class="btn btn-outline-danger btn-sm"
+                                   onclick="return confirm('Are you sure you want to delete this category?');">
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+                                                }
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<partial name="_Footer" />

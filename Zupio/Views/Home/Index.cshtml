@@ -1,0 +1,59 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<partial name="_Header" />
+
+<!-- Redesigned Hero Section (green brand) -->
+<section class="py-5 brand-bg text-white">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-md-6 text-center text-md-start">
+                <h1 class="display-4 fw-bold mb-3">Welcome to Amazon</h1>
+                <p class="lead mb-4">
+                    Discover thousands of products, fast delivery and great deals — crafted for you.
+                </p>
+
+                <div class="d-flex flex-column flex-sm-row gap-2 gap-sm-3 justify-content-center justify-content-md-start">
+                    <a class="btn btn-light btn-lg px-4" asp-controller="Product" asp-action="Index">
+                        Browse Products
+                    </a>
+
+                    <a class="btn btn-outline-light btn-lg px-4" asp-controller="Category" asp-action="Index">
+                        Explore Categories
+                    </a>
+                </div>
+
+                <ul class="list-unstyled mt-4 text-white-50 small">
+                    <li>• Secure payments</li>
+                    <li>• Fast delivery & easy returns</li>
+                    <li>• 24/7 customer support</li>
+                </ul>
+            </div>
+
+            <div class="col-md-6 text-center">
+                <!-- simple illustrative SVG to avoid missing image files -->
+                <svg width="100%" height="320" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shopping illustration">
+                    <rect width="100%" height="100%" rx="12" fill="rgba(255,255,255,0.06)"/>
+                    <g transform="translate(40,30)" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2">
+                        <rect x="0" y="0" width="300" height="200" rx="10" fill="rgba(255,255,255,0.04)"/>
+                        <path d="M10 160 L40 60 L120 60 L150 160 Z" fill="rgba(255,255,255,0.08)"/>
+                        <circle cx="60" cy="180" r="14" fill="rgba(255,255,255,0.9)"/>
+                        <circle cx="170" cy="180" r="14" fill="rgba(255,255,255,0.9)"/>
+                        <rect x="340" y="10" width="360" height="200" rx="10" fill="rgba(255,255,255,0.02)"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Additional Content -->
+<div class="container my-5 text-center">
+    <h2 class="fw-bold mb-3">Why Choose Amazon?</h2>
+    <p class="text-muted fs-5">
+        Fast checkout, curated products, and a smooth shopping experience — backed by reliable service.
+    </p>
+</div>
+
+<partial name="_Footer" />

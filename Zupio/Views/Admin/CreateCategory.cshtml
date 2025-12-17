@@ -1,0 +1,60 @@
+﻿@model CategoryModel
+
+<style>
+    /* Purple theme overrides */
+    .bg-green {
+        background-color: green;
+    }
+
+    .text-green {
+        color: green;
+    }
+
+    .btn-green {
+        background-color: green;
+        color: #fff;
+        border: none;
+    }
+
+        .btn-purple:hover {
+            background-color:light green;
+            color: #fff;
+        }
+
+    .form-control:focus {
+        border-color: dimgray;
+        box-shadow: 0 0 0 0.2rem green;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-purple text-white text-center">
+                    <h4 class="mb-0">Create Category</h4>
+                </div>
+
+                <div class="card-body bg-white">
+                    <form asp-action="CreateCategory" method="post">
+                        <div class="form-group mb-3">
+                            <label asp-for="Name" class="form-label text-purple fw-semibold"></label>
+                            <input asp-for="Name" class="form-control" placeholder="Enter category name" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-purple">
+                                Save
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

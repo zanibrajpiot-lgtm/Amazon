@@ -1,0 +1,237 @@
+﻿@{
+    var userId = ViewBag.UserId;
+    bool isAdmin = ViewBag.IsAdmin == true;
+
+    string currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    string currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+}
+
+<header>
+    <style>
+        /* Navbar background */
+        .navbar {
+            background-color: #e9f7ef !important; /* light parrot */
+            border-bottom: 1px solid #cceee0;
+        }
+
+        /* Brand */
+        .navbar-brand {
+            color: #0f5132 !important;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        /* Nav links */
+        .navbar .nav-link {
+            color: #14532d !important;
+            font-weight: 500;
+        }
+
+            /* Hover */
+            .navbar .nav-link:hover {
+                color: #0f5132 !important;
+            }
+
+            /* Active link */
+            .navbar .nav-link.active {
+                font-weight: 700;
+                border-bottom: 2px solid #198754; /* parrot green */
+            }
+
+        /* Search */
+        .navbar input.form-control {
+            border-right: 0;
+        }
+
+        .navbar button.btn-dark {
+            background-color: #198754;
+            border-color: #198754;
+        }
+
+        /* Dropdown */
+        .dropdown-menu {
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .dropdown-item.active {
+            background-color: #d1fae5;
+            color: #065f46;
+            font-weight: 600;
+        }
+
+        /* Buttons */
+        .btn-dark {
+            background-color: #198754;
+            border-color: #198754;
+        }
+
+            .btn-dark:hover {
+                background-color: #157347;
+            }
+
+        .btn-outline-danger {
+            border-radius: 20px;
+        }
+
+        .btn {
+            border-radius: 20px;
+            background-color: darkgreen
+        }
+
+    </style>
+    <nav class="navbar navbar-expand-lg brand-navbar py-2">
+        <div class="container-fluid px-4">
+            <!-- Brand -->
+            <a class="navbar-brand custom-brand text-white me-3" asp-controller="Home" asp-action="Index">
+                Amazon
+            </a>
+
+            <!-- Toggler -->
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" style="filter: invert(1) saturate(0.8) brightness(1.2)"></span>
+            </button>
+
+            <!-- Navbar Content -->
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <div class="mx-3 flex-grow-1">
+                    <!-- centered search (hidden on small screens) -->
+                    <form class="d-flex nav-search mx-auto" role="search" asp-controller="Product" asp-action="Index" method="get">
+                        <input class="form-control" name="q" type="search" placeholder="Search products, categories..." aria-label="Search">
+                        <button class="btn btn-search brand-btn btn-search" type="submit">Search</button>
+                    </form>
+                </div>
+
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <li class="nav-item d-none d-lg-block">
+                        <a class="nav-link text-white @(currentController == "Home" ? "fw-bold" : "")" asp-controller="Home" asp-action="Index">Home</a>
+                    </li>
+
+                    @* USER MENUS *@
+                    @if (!isAdmin)
+                    {
+                        <li class="nav-item d-none d-lg-block">
+                            <a class="nav-link text-white @(currentController == "Product" ? "fw-bold" : "")" asp-controller="Product" asp-action="Index">Products</a>
+                        </li>
+
+                        <li class="nav-item d-none d-lg-block">
+                            <a class="nav-link text-white @(currentController == "Category" ? "fw-bold" : "")" asp-controller="Category" asp-action="Index">Categories</a>
+                        </li>
+                    }
+
+                    @* ADMIN MENU *@
+                    @if (isAdmin)
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-white fw-bold" href="#" role="button" data-bs-toggle="dropdown">Admin</a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" asp-controller="Admin" asp-action="Index">Dashboard</a></li>
+                                <li><a class="dropdown-item" asp-controller="Admin" asp-action="Products">Manage Products</a></li>
+                                <li><a class="dropdown-item" asp-controller="Admin" asp-action="Categories">Manage Categories</a></li>
+                                <a class="nav-link dropdown-toggle fw-bold @(currentController == "Admin" ? "active" : "")"
+                                   href="#" role="button" data-bs-toggle="dropdown">
+                                    Admin Panel
+                                </a>
+
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>
+                                        <a class="dropdown-item @(currentAction == "Index" ? "active" : "")"
+                                           asp-controller="Admin" asp-action="Index">
+                                            Dashboard
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item @(currentAction == "Products" ? "active" : "")"
+                                           asp-controller="Admin" asp-action="Products">
+                                            Manage Products
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item @(currentAction == "Categories" ? "active" : "")"
+                                           asp-controller="Admin" asp-action="Categories">
+                                            Manage Categories
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item @(currentAction == "Users" ? "active" : "")"
+                                           asp-controller="Admin" asp-action="Users">
+                                            Manage Users
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item @(currentAction == "Orders" ? "active" : "")"
+                                           asp-controller="Admin" asp-action="Orders">
+                                            Manage Orders
+                                        </a>
+                                    </li>
+                                </ul>
+                        </li>
+                    }
+                </ul>
+
+                <!-- RIGHT -->
+                <ul class="navbar-nav align-items-lg-center gap-lg-2">
+
+                    @if (userId != null)
+                    {
+                        @* USER ONLY *@
+                        @if (!isAdmin)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Cart" ? "active fw-bold" : "")"
+                                   asp-controller="Cart" asp-action="Index">
+                                    Cart
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Order" ? "active fw-bold" : "")"
+                                   asp-controller="Order" asp-action="Index">
+                                    Orders
+                                </a>
+                            </li>
+                        }
+
+                        <li class="nav-item">
+                            <a class="nav-link text-warning"
+                               href="/Auth/Delete/@userId"
+                               onclick="return confirm('Your account will be permanently deleted.')">
+                                Delete Account
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="btn btn-outline-light"
+                               asp-controller="Auth"
+                               asp-action="Logout"
+                               onclick="return confirm('Are you sure you want to logout?');">
+                                Logout
+                            </a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="btn btn-outline-light btn-sm" asp-controller="Auth" asp-action="Logout" onclick="return confirm('Are you sure you want to logout?');">Logout</a>
+                            <a class="btn btn-light text-dark"
+                               asp-controller="Auth"
+                               asp-action="Login">
+                                Login
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="btn btn-outline-light"
+                               asp-controller="Auth"
+                               asp-action="Register">
+                                Register
+                            </a>
+                        </li>
+                    }
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+</header>

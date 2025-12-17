@@ -1,0 +1,102 @@
+﻿@model IEnumerable<Zupio.Models.ProductModel>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<partial name="_Header" />
+
+<div class="container my-4">
+
+    <!-- PAGE HEADER + FILTER -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-3 mb-md-0" style="color:green;">
+            Products
+        </h2>
+
+        <form method="get" asp-action="Index" class="d-flex align-items-center">
+            <select name="categoryId"
+                    class="form-select"
+                    style="min-width:220px;"
+                    onchange="this.form.submit()">
+                <option value="">All Categories</option>
+
+                @if (ViewBag.Categories != null)
+                {
+                    foreach (var item in (Microsoft.AspNetCore.Mvc.Rendering.SelectList)ViewBag.Categories)
+                    {
+                        <option value="@item.Value" selected="@item.Selected">
+                            @item.Text
+                        </option>
+                    }
+                }
+            </select>
+
+            <noscript>
+                <button type="submit" class="btn btn-outline-secondary ms-2">
+                    Filter
+                </button>
+            </noscript>
+        </form>
+    </div>
+
+    <!-- PRODUCTS GRID (CENTERED) -->
+    <div class="row g-4 justify-content-center">
+        @if (Model != null && Model.Any())
+        {
+            foreach (var p in Model)
+            {
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex justify-content-center">
+                    <div class="card h-100 w-100 shadow-sm" style="max-width:280px;">
+
+                        <img src="@(p.ImagePath ?? "/images/placeholder.png")"
+                             class="card-img-top"
+                             alt="@(p.Name ?? "Product")"
+                             style="height:180px; object-fit:contain;">
+
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">@p.Name</h5>
+
+                            <p class="card-text text-muted mb-2">
+                                @p.Description
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Price:</strong> $@p.Price
+                            </p>
+
+                            <p class="mb-3">
+                                <strong>Category:</strong>
+                                @(p.Category?.Name ?? "Uncategorized")
+                            </p>
+
+                            <div class="mt-auto d-flex gap-2">
+                                <a asp-action="Details"
+                                   asp-route-id="@p.Id"
+                                   class="btn btn-outline-secondary btn-sm w-50">
+                                    Details
+                                </a>
+
+                                <a href="/Cart/AddToCart?productId=@p.Id"
+                                   class="btn btn-primary btn-sm w-50"
+                                   style="background-color: green; border-color:green;">
+                                    Add To Cart
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center text-muted">
+                No products found.
+            </div>
+        }
+    </div>
+
+</div>
+
+<partial name="_Footer" />

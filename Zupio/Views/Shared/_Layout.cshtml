@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Amazon</title>
+    <title>@ViewData["Title"] - Amazon</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Zupio.styles.css" asp-append-version="true" />
+
+    <style>
+        /* Brand color (green) */
+        :root {
+            --brand-color: #0ea56f;      /* main brand green — change hex if you want a different green */
+            --brand-color-dark: #087f53; /* darker shade */
+            --brand-muted: rgba(14,165,111,0.75);
+        }
+
+        /* Override common white utilities to use brand green where views used text-white */
+        .text-white-50 {
+            color: var(--brand-color) !important;
+        }
+        .text-white-50 {
+            color: var(--brand-muted) !important;
+        }
+
+        /* Additional helpers */
+        .brand-bg {
+            background: linear-gradient(90deg, var(--brand-color), var(--brand-color-dark));
+            color: var(--brand-color-dark);
+        }
+        .brand-btn {
+            background-color: var(--brand-color-dark) !important;
+            border-color: var(--brand-color-dark) !important;
+            color: #fff !important;
+        }
+    </style>
+</head>
+<body class="m-0">
+    @RenderBody()
+    
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

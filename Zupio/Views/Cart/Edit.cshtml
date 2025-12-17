@@ -1,0 +1,35 @@
+﻿@model Zupio.Models.CartItemsModel
+
+@{
+    ViewData["Title"] = "Edit Cart Item";
+}
+
+<partial name="_Header" />
+
+<div class="container my-5" style="max-width: 500px;">
+
+    <h2 class="fw-bold mb-4 text-center" style="color: green;">
+        Edit Item: @Model.Product?.Name
+    </h2>
+
+    <form asp-action="Edit" method="post" novalidate>
+        <input type="hidden" name="id" value="@Model.Id" />
+
+        <!-- Quantity -->
+        <div class="mb-3">
+            <label for="quantity" class="form-label fw-bold">Quantity</label>
+            <input type="number" name="quantity" class="form-control" min="1" value="@Model.Quantity" required />
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="d-flex justify-content-between mt-4">
+            <button type="submit" class="btn btn-primary" style="background-color: green; border-color: green;">
+                Save
+            </button>
+            <a href="/Cart/Index" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+
+</div>
+
+<partial name="_Footer" />

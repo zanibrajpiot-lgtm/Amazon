@@ -1,0 +1,85 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+
+    var totalProducts = ViewData["TotalProducts"] ?? 0;
+    var totalCategories = ViewData["TotalCategories"] ?? 0;
+    var totalUsers = ViewData["TotalUsers"] ?? 0;
+    var totalOrders = ViewData["TotalOrders"] ?? 0;
+}
+
+<section class="py-5" style="background: linear-gradient(180deg,#f7f6fb,#f3f0fb);">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1 class="h3 fw-bold mb-0" style="color:green;">Admin Dashboard</h1>
+                <small class="text-muted">Overview of site statistics</small>
+            </div>
+            <div>
+                <a asp-controller="Admin" asp-action="CreateProduct" class="btn btn-outline-secondary">+ Add Product</a>
+            </div>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-sm-6 col-md-3">
+                <a asp-controller="Admin" asp-action="Products" class="text-decoration-none">
+                    <div class="card h-100 border-0 shadow-sm" style="border-radius:12px; overflow:hidden;">
+                        <div class="card-body text-center" style="background-color:green; color:#fff;">
+                            <h6 class="mb-1">Products</h6>
+                            <div class="display-6 fw-bold">@totalProducts</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-sm-6 col-md-3">
+                <a asp-controller="Admin" asp-action="Categories" class="text-decoration-none">
+                    <div class="card h-100 border-0 shadow-sm" style="border-radius:12px; overflow:hidden;">
+                        <div class="card-body text-center" style="background-color:green; color:#fff;">
+;">
+                            <h6 class="mb-1">Categories</h6>
+                            <div class="display-6 fw-bold">@totalCategories</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-sm-6 col-md-3">
+                <a asp-controller="Admin" asp-action="Users" class="text-decoration-none">
+                    <div class="card h-100 border-0 shadow-sm" style="border-radius:12px; overflow:hidden;">
+                        <div class="card-body text-center" style="background-color:green; color:#fff;">
+                            <h6 class="mb-1">Users</h6>
+                            <div class="display-6 fw-bold">@totalUsers</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-sm-6 col-md-3">
+                <a asp-controller="Admin" asp-action="Orders" class="text-decoration-none">
+                    <div class="card h-100 border-0 shadow-sm" style="border-radius:12px; overflow:hidden;">
+                        <div class="card-body text-center" style="background-color:green; color:#fff;">
+                            <h6 class="mb-1">Orders</h6>
+                            <div class="display-6 fw-bold">@totalOrders</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+
+        <div class="mt-5">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="mb-3">Recent activity</h5>
+                    <p class="text-muted mb-0">No recent activity to show — navigate to Manage pages to view and edit data.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .card.display-compact { border-radius: 12px; }
+    .card-body h6 { font-size: .95rem; font-weight: 600; }
+</style>

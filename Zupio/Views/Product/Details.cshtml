@@ -1,0 +1,60 @@
+﻿@model Zupio.Models.ProductModel
+
+@{
+    // Defensive: some host/render scenarios can leave ViewData null.
+    if (ViewData != null)
+    {
+        ViewData["Title"] = "Product Details";
+    }
+    else
+    {
+        // Fallback so we don't throw if ViewData is null.
+        ViewBag.Title = "Product Details";
+    }
+}
+
+<partial name="_Header" />
+
+<div class="container my-5">
+  
+    <div class="text-center mb-4">
+        <h2 class="fw-bold" style="color: green;">Product Details</h2>
+    </div>
+
+    <div class="card mx-auto shadow-sm" style="max-width: 600px;">
+
+        <!-- Product Image (Full Visible) -->
+        <div style="height: 300px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa;">
+            <img src="@(Model?.ImagePath ?? "/images/placeholder.png")"
+                 alt="@(Model?.Name ?? "Product")"
+                 style="max-height: 100%; max-width: 100%; object-fit: contain;">
+        </div>
+
+        <div class="card-body">
+
+            <!-- Product Info -->
+            <h4 class="card-title fw-bold">@Model?.Name</h4>
+            <p class="card-text text-muted">@Model?.Description</p>
+
+            <p class="mb-1"><strong>Price:</strong> $@Model?.Price</p>
+            <p class="mb-1"><strong>Stock:</strong> @Model?.Stock</p>
+            <!-- Action Buttons -->
+            <div class="d-flex flex-wrap gap-2">
+
+                <a href="/Cart/AddToCart?productId=@Model?.Id"
+                   class="btn btn-primary"
+                   style="background-color: green; border-color:green;">
+                    Add To Cart
+                </a>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Back to List
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<partial name="_Footer" />
